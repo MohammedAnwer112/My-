@@ -52,7 +52,6 @@
             max-width: 380px;
             border: 4px solid #ffcad4;
             animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            position: relative;
         }
 
         @keyframes popIn {
@@ -61,18 +60,8 @@
         }
 
         .img-container {
-            width: 100%;
-            max-width: 200px;
-            margin: 0 auto 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .img-container img {
-            width: 100%;
-            height: auto;
-            object-fit: contain;
+            font-size: 80px; /* استخدام الإيموجي كحل بديل ومضمون 100% */
+            margin-bottom: 20px;
         }
 
         .msg-bubble {
@@ -100,8 +89,7 @@
             font-weight: bold;
         }
 
-        .next-btn:hover { transform: scale(1.1); background: #ff6b8e; }
-
+        .next-btn:hover { transform: scale(1.1); }
         .hidden { display: none; }
 
         .heart-trigger {
@@ -109,7 +97,6 @@
             cursor: pointer;
             animation: beat 1s infinite;
             display: inline-block;
-            color: var(--kitty-red);
         }
 
         @keyframes beat {
@@ -122,50 +109,39 @@
 
 <div class="bg-hearts" id="hearts-box"></div>
 
-<!-- محتوى الموقع -->
 <div id="s1" class="card">
-    <div class="img-container">
-        <img src="https://i.pinimg.com/originals/8a/0a/f3/8a0af381284d7285573d8e57843d1a84.png" alt="Hello Kitty Welcome">
-    </div>
+    <div class="img-container">🐱🎀</div>
     <div class="msg-bubble">هلو رقية 🐾</div>
     <button class="next-btn" onclick="show(2)">هلووو</button>
 </div>
 
 <div id="s2" class="card hidden">
-    <div class="img-container">
-        <img src="https://i.pinimg.com/originals/03/92/7d/03927d6d34b3e8e8f8d689626b911226.png" alt="Hello Kitty Thinking">
-    </div>
+    <div class="img-container">🧐✨</div>
     <div class="msg-bubble">رقية عندي سؤال الج 🤔</div>
     <button class="next-btn" onclick="show(3)">شنو هو؟</button>
 </div>
 
 <div id="s3" class="card hidden">
-    <div class="img-container">
-        <img src="https://i.pinimg.com/originals/8d/68/7c/8d687c7e3f84852e93f6735952f41151.png" alt="Hello Kitty Shy">
-    </div>
+    <div class="img-container">🙈💖</div>
     <div class="msg-bubble">بس مستحي اسألج اياه.. 😓</div>
     <button class="next-btn" onclick="show(4)">اسألني</button>
 </div>
 
 <div id="s4" class="card hidden">
-    <div class="img-container">
-        <img src="https://i.pinimg.com/originals/44/08/96/44089608933b98466b0f0a40660f8d9c.png" alt="Hello Kitty Mad">
-    </div>
-    <div class="msg-bubble">تحبين محمد لو لا؟ 😠🍒</div>
+    <div class="img-container">😠🍒</div>
+    <div class="msg-bubble">تحبين محمد لو لا؟ 😠</div>
     <button class="next-btn" onclick="show(5)">ها؟ 😳</button>
 </div>
 
 <div id="s5" class="card hidden">
-    <div class="msg-bubble">اذا تحبين محمد دوسي ع القلب الكبيير</div>
+    <div class="msg-bubble">اذا تحبين محمد دوسي ع القلب</div>
     <div class="heart-trigger" onclick="show(6)">❤️</div>
 </div>
 
 <div id="s6" class="card hidden">
-    <div class="img-container">
-        <img src="https://i.pinimg.com/originals/34/00/62/340062a46c2626e3c15370d0614f85e4.png" alt="Hello Kitty Love">
-    </div>
-    <div class="msg-bubble">كلشي ولا ضوجتج رقية.. احبج ❤️🌹</div>
-    <button class="next-btn" onclick="alert('وأني هم أحبج يا محمد! ❤️🐾')">أعشقك واحبك 🥺❤️</button>
+    <div class="img-container">😻🌹</div>
+    <div class="msg-bubble">كلشي ولا ضوجتج رقية.. احبج ❤️</div>
+    <button class="next-btn" onclick="alert('وأني هم أحبج يا محمد! ❤️')">أعشقك واحبك 🥺❤️</button>
 </div>
 
 <script>
@@ -175,14 +151,12 @@
     }
 
     const box = document.getElementById('hearts-box');
-    const heartEmojis = ['❤️', '💖', '🐾', '🌸'];
     for (let i = 0; i < 20; i++) {
         let h = document.createElement('div');
         h.className = 'floating-heart';
-        h.innerHTML = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+        h.innerHTML = '❤️';
         h.style.left = Math.random() * 100 + 'vw';
         h.style.animationDelay = Math.random() * 5 + 's';
-        h.style.fontSize = (Math.random() * 15 + 15) + 'px';
         box.appendChild(h);
     }
 </script>
